@@ -16,6 +16,14 @@ Projeto de banco de dados relacional desenvolvido para simular o funcionamento c
 
 ---
 
+## ⚙️ Recursos Avançados
+
+- Views para consultas otimizadas
+- Triggers para automação de processos
+- Procedures para reutilização de lógica
+
+---  
+
 ## ▶️ Como Executar
 
 1. Criar o banco:

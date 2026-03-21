@@ -84,8 +84,11 @@ bd_doce/
 │   
 ├── sql/
 │   ├── bd_doce.sql
+│   ├── consultas.sql
 │   ├── inserts.sql
-│   └── consultas.sql
+│   ├── procedures.sql
+│   ├── triggers.sql
+│   └── views.sql
 │
 └── .README.md
 ```

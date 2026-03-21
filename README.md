@@ -4,7 +4,7 @@
 
 ## 📌 Descrição
 
-Projeto de banco de dados relacional desenvolvido para simular o funcionamento completo de uma loja de doces.
+Projeto de banco de dados relacional desenvolvido para simular o funcionamento completo de uma loja de doces, incluindo controle de vendas, estoque, clientes e financeiro.
 
 ---
 
@@ -25,17 +25,25 @@ CREATE DATABASE bd_doce;
 USE bd_doce;
 ```
 
-2. Executar o arquivo:
+2. Executar os arquivos na ordem:
 
-```
-bd_doce.sql
+```bash
+sql/bd_doce.sql
+sql/inserts.sql
+sql/consultas.sql
 ```
 
 ---
 
-## 📊 Consultas SQL 
+## 📷 Diagrama do Banco
 
-### 1️⃣ Clientes que mais compraram
+![Diagrama do Banco](docs/diagrama.png)
+
+---
+
+## 📊 Exemplos de Consultas
+
+### 🔎 Clientes que mais compraram
 
 ```sql
 SELECT c.nome, COUNT(v.id_vendaPK) AS total_compras
@@ -45,35 +53,7 @@ GROUP BY c.nome
 ORDER BY total_compras DESC;
 ```
 
-### 2️⃣ Valor total por forma de pagamento
-
-```sql
-SELECT fp.descricao, SUM(p.valor) AS total
-FROM pagamento p
-JOIN forma_pagamento fp ON p.id_formaFK = fp.id_formaPK
-GROUP BY fp.descricao;
-```
-
-### 3️⃣ Funcionário que mais vendeu
-
-```sql
-SELECT f.nome, SUM(v.valor_total) AS total_vendido
-FROM funcionario f
-JOIN venda v ON f.id_funcionarioPK = v.id_funcionarioFK
-GROUP BY f.nome
-ORDER BY total_vendido DESC;
-```
-
-### 4️⃣ Produtos com estoque baixo
-
-```sql
-SELECT p.nome, e.quantidade_atual, e.quantidade_minima
-FROM estoque e
-JOIN produto p ON e.id_produtoFK = p.id_produtoPK
-WHERE e.quantidade_atual < e.quantidade_minima;
-```
-
-### 5️⃣ Total gasto por cliente
+### 💰 Total gasto por cliente
 
 ```sql
 SELECT c.nome, SUM(v.valor_total) AS total_gasto
@@ -82,51 +62,19 @@ JOIN venda v ON c.id_clientePK = v.id_clienteFK
 GROUP BY c.nome;
 ```
 
-### 6️⃣ Compras por fornecedor
+### 📦 Produtos mais vendidos
 
 ```sql
-SELECT f.razao_social, COUNT(c.id_compraPK) AS total_compras
-FROM fornecedor f
-JOIN compra c ON f.id_fornecedorPK = c.id_fornecedorFK
-GROUP BY f.razao_social;
-```
-
-### 7️⃣ Média de valor das vendas
-
-```sql
-SELECT AVG(valor_total) AS media_vendas
-FROM venda;
-```
-
-### 8️⃣ Vendas com entrega atrasada
-
-```sql
-SELECT v.id_vendaPK, e.data_entrega
-FROM venda v
-JOIN entrega e ON v.id_vendaPK = e.id_vendaFK
-WHERE e.data_entrega > e.data_envio;
-```
-
-### 9️⃣ Produtos nunca vendidos
-
-```sql
-SELECT p.nome
-FROM produto p
-LEFT JOIN venda_item vi ON p.id_produtoPK = vi.id_produtoFK
-WHERE vi.id_produtoFK IS NULL;
-```
-
-### 🔟 Total movimentado no financeiro
-
-```sql
-SELECT tipo, SUM(valor) AS total
-FROM financeiro
-GROUP BY tipo;
+SELECT p.nome, SUM(vi.quantidade) AS total_vendido
+FROM venda_item vi
+JOIN produto p ON vi.id_produtoFK = p.id_produtoPK
+GROUP BY p.nome
+ORDER BY total_vendido DESC;
 ```
 
 ---
 
-## 📁 Estrutura de Pastas Profissional
+## 📁 Estrutura de Pastas
 
 ```
 bd_doce/
@@ -137,7 +85,8 @@ bd_doce/
 │   └── consultas.sql
 │
 ├── docs/
-│   └── diagrama.png
+│   └── diagrama/
+│       └── diagrama.png
 │
 ├── README.md
 └── .gitignore
@@ -147,13 +96,27 @@ bd_doce/
 
 ## 🔥 Diferencial do Projeto
 
-Projeto com nível de sistema real (ERP), incluindo:
+Este projeto simula um sistema real de gestão (ERP), incluindo:
 
 * Controle de vendas
-* Estoque
-* Financeiro
-* Marketing
-* Relacionamentos complexos
+* Gestão de estoque
+* Cadastro de clientes
+* Controle financeiro
+* Marketing e campanhas
+* Relacionamentos complexos entre tabelas
+
+---
+
+## 🚀 Funcionalidades
+
+✔️ Cadastro de clientes
+✔️ Registro de vendas e itens
+✔️ Controle de estoque por lote
+✔️ Gestão de compras
+✔️ Controle de pagamentos
+✔️ Sistema de entregas
+✔️ Gestão financeira
+✔️ Campanhas de marketing
 
 ---
 

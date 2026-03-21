@@ -33,7 +33,7 @@ bd_doce.sql
 
 ---
 
-## 📊 Consultas SQL (Nível Prova)
+## 📊 Consultas SQL 
 
 ### 1️⃣ Clientes que mais compraram
 

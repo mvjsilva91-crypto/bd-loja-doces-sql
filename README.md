@@ -79,17 +79,15 @@ ORDER BY total_vendido DESC;
 ```
 bd_doce/
 │
+├── docs/
+│  └── diagrama.png
+│   
 ├── sql/
 │   ├── bd_doce.sql
 │   ├── inserts.sql
 │   └── consultas.sql
 │
-├── docs/
-│   └── diagrama/
-│       └── diagrama.png
-│
-├── README.md
-└── .gitignore
+└── .README.md
 ```
 
 ---

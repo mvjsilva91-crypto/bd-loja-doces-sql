@@ -35,7 +35,7 @@ sql/consultas.sql
 
 ---
 
-## 📷 Diagrama do Banco
+## 📷 Diagrama do Banco (brModelo)
 
 ![Diagrama do Banco](docs/diagrama.png)
 
